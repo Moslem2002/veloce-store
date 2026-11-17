@@ -1,9 +1,9 @@
 function ProfileCard({ data }) {
   return (
-    <div>
+    <>
       {data.map((el, index) => {
         return (
-          <ul key={index}>
+          <ul key={index} className="flex flex-col gap-1.5">
             <li>Name: {el.name}</li>
             <li>Age: {el.age}</li>
             <li>Skill: {el.skill}</li>
@@ -12,7 +12,7 @@ function ProfileCard({ data }) {
           </ul>
         );
       })}
-    </div>
+    </>
   );
 }
 

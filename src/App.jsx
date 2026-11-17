@@ -1,4 +1,6 @@
-import ProfileCard from "./components/ProfileCard";
+import ProfileCard from "./components/Week1/ProfileCard";
+import WeekTwo from "./components/Week2/WeekTwo";
+
 const myResumeData = [
   {
     name: "Moslem",
@@ -11,9 +13,15 @@ const myResumeData = [
 
 function App() {
   return (
-    <div className="name">
-      <h1>Hello React!</h1>
-      <ProfileCard data={myResumeData} />
+    <div className="w-4xl mx-auto mt-15">
+      <div>
+        <h1>Hello React!</h1>
+        <ProfileCard data={myResumeData} />
+      </div>
+
+      <div className="mt-10">
+        <WeekTwo />
+      </div>
     </div>
   );
 }

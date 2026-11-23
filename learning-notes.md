@@ -55,26 +55,40 @@ If components are like independent UI building blocks, **Props** (short for prop
 - Think of **props** like arguments passed to a JavaScript function.
 - The parent component passes data down to the child component so the child can display it dynamically.
 
-## Week01 - Tue-17-Nov-2026
+## Week02 - Tue-17-Nov-2026: Core Concepts of `useState`
 
-### React Notes - Week 2 (Tuesday): Core Concepts of `useState`
-
-#### 1. Why `useState` Matters
+### 1. Why `useState` Matters
 
 - **No Manual DOM Updates:** Unlike Vanilla JS, we do not select HTML elements or update the screen manually.
 - **Component Memory:** Regular variables reset on every render, while `useState` keeps the data safe in memory.
 - **Automatic Re-render:** Whenever the state changes via its setter function, React automatically re-runs the component to update the UI.
 
-#### 2. Rules of Updating State
+### 2. Rules of Updating State
 
 - **Never Mutate Directly:** Changing a state variable directly (like `count = 1`) will not trigger a re-render. Always use the setter function (`setCount`).
 - **Asynchronous Updates:** React updates state in batches, not immediately on the same line.
 - **When to Use a Callback (`prev`):** If the new state depends on the previous state (like a counter or toggling a boolean), pass a callback function (`prev => !prev`). This guarantees you are using the latest value.
 - **When to Pass Value Directly:** If the new state is completely independent of the old value (like resetting to zero or saving text from an input), pass the new value directly.
 
-#### 3. Controlled Inputs (Data Flow)
+### 3. Controlled Inputs (Data Flow)
 
 - **Single Source of Truth:** In React, the state controls the `<input>`, not the DOM.
 - **Two-Way Flow:**
   1. Typing in the input triggers `onChange`, which updates the state.
   2. The updated state triggers a re-render, updating the input's `value` and any other text connected to that state on the screen.
+
+## Week02 - Sun-22-Nov-2026: Immutability, `useEffect`, and Live Search
+
+## 1. Immutability & The Spread Operator (`...`)
+
+- **Never Mutate State Directly:** In React, we must never modify an array or object inside state directly (for example, using `.push()` or changing a property directly).
+- **Why Reference Matters:** React checks if the memory reference changed to decide whether to re-render the screen. Mutating an array keeps the same reference, so React ignores the update.
+- **How to Update Safely:** Always create a brand-new copy of the array or object using the spread operator (`...`), apply your changes to the copy, and pass it to the setter function.
+
+## 2. The `useEffect` Hook (Side Effects & APIs)
+
+- **What Are Side Effects?** Actions that happen outside of normal UI rendering, such as fetching data from an API, working with `localStorage`, or setting timers.
+- **Preventing Infinite Loops:** Calling `fetch` directly inside a component causes it to run on every re-render. `useEffect` lets us control **when** that code runs.
+- **The Dependency Array (`[]`):**
+  - **Empty array `[]`:** The effect runs **only once** when the component first loads (ideal for initial API calls).
+  - **With values `[search]`:** The effect re-runs every time one of those values changes.

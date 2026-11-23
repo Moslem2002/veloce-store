@@ -13,15 +13,10 @@ const myResumeData = [
 
 function App() {
   return (
-    <div className="w-4xl mx-auto mt-15">
-      <div>
-        <h1>Hello React!</h1>
-        <ProfileCard data={myResumeData} />
-      </div>
+    <div className="w-4xl mx-auto mt-15 font-Inter">
+      <ProfileCard data={myResumeData} />
 
-      <div className="mt-10">
-        <WeekTwo />
-      </div>
+      <WeekTwo />
     </div>
   );
 }

@@ -1,22 +1,22 @@
-import ProfileCard from "./components/Week1/ProfileCard";
-import WeekTwo from "./components/Week2/WeekTwo";
-
-const myResumeData = [
-  {
-    name: "Moslem",
-    age: "24",
-    skill: "Front-End developer",
-    email: "Bazgi513@gmail.com",
-    description: "This is My resume passed via props!",
-  },
-];
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+import Cart from "./pages/Cart";
+import NotFound from "./pages/NotFound";
+import MainLayout from "./layouts/MainLayout";
 
 function App() {
   return (
-    <div className="w-4xl mx-auto mt-15 font-Inter">
-      <ProfileCard data={myResumeData} />
-
-      <WeekTwo />
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
+      {/* ROUTES */}
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/cart" element={<Cart />} />
+        </Route>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </div>
   );
 }

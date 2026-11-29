@@ -3,4 +3,20 @@
 
 @theme {
   --font-Inter: "Inter", sans-serif;
+
+  /* Primary brand colors (signature agile green) */
+  --color-brand: #059669;
+  --color-brand-hover: #047857;
+  --color-brand-soft: #ecfdf5;
+
+  /* Neutral and background colors */
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+
+  /* Status colors (discount, stock, error) */
+  --color-accent: #f59e0b;
+  --color-danger: #dc2626;
 }

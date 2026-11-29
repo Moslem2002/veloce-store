@@ -16,9 +16,10 @@ In traditional web development, we kept logic (JavaScript) and markup (HTML) in 
 
 3. **camelCase almost everything:**
    Since JSX turns into JavaScript, attributes become keys of JavaScript objects. Reserved words like `class` cannot be used. Instead, we write:
-   - `className` instead of `class`
-   - `onClick` instead of `onclick`
-   - Inline styles are written as JavaScript objects with camelCase properties: `style={{ backgroundColor: 'black', color: 'white' }}`
+
+- `className` instead of `class`
+- `onClick` instead of `onclick`
+- Inline styles are written as JavaScript objects with camelCase properties: `style={{ backgroundColor: 'black', color: 'white' }}`
 
 #### 2. JavaScript in JSX with Curly Braces `{ }`
 
@@ -130,3 +131,9 @@ If components are like independent UI building blocks, **Props** (short for _pro
 
 - Dynamic routes use a colon in the path, such as `/products/:id`, so one component can show details for many items.
 - Inside the page component, call `const { id } = useParams()` to read the dynamic value from the URL and find the matching item.
+
+### 5. Layout Routes & `<Outlet />`
+
+- In React Router, `<Outlet />` is a special component used inside a **Layout Route** to render the active **Child Route** element.
+- Instead of repeating shared UI like `<Navbar />` on every page, we place shared elements in a layout component (such as `MainLayout.jsx`) and put `<Outlet />` where the page content should change.
+- In `App.jsx`, we wrap shared pages inside `<Route element={<MainLayout />}>` and place pages with a different layout—like `<Route path="*" element={<NotFound />} />`—outside that layout route.

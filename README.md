@@ -69,10 +69,3 @@ To run this project locally on your machine:
    ```
 
 ---
-
-## 🗺️ Development Roadmap
-
-- [x] **Phase 1:** Project setup, Routing architecture, Navbar, and Product Catalog with filtering
-- [ ] **Phase 2:** Dynamic Product Details page (`useParams`) & defensive data handling
-- [ ] **Phase 3:** Global Shopping Cart (`Context API`) & `useLocalStorage` custom hook
-- [ ] **Phase 4:** Advanced cart actions (`useReducer`), Promo codes, Wishlist, and Debounced search
